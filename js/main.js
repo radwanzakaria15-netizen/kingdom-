@@ -138,17 +138,84 @@ addMesh(new THREE.CylinderGeometry(.22,.22,.55,10),woodMat,0,0,0,wheel).rotation
 // A small medieval village on the hill.
 function makeHouse(x,z,s=1,roof="#42618a"){
  const g=new THREE.Group();g.position.set(x,heightAt(x,z),z);g.scale.setScalar(s);world.add(g);
- addMesh(new THREE.BoxGeometry(4,2.8,3.5),mat("#d9b77d"),0,1.4,0,g);
- addMesh(new THREE.BoxGeometry(4.15,.18,3.65),woodMat,0,2.75,0,g);
- const r=addMesh(new THREE.ConeGeometry(3.15,2.0,4),mat(roof),0,3.75,0,g);r.rotation.y=Math.PI/4;
- for(const xx of [-1.35,1.35]) for(const yy of [.75,1.8]){
-  addMesh(new THREE.BoxGeometry(.62,.72,.08),mat("#533c2c"),xx,yy,1.79,g);
-  addMesh(new THREE.BoxGeometry(.48,.58,.1),mat("#8dc5d2"),xx,yy,1.85,g);
+ const plaster=mat("#e6d1a7"), timber=mat("#563a27"), roofMat=mat(roof), stone=mat("#9b927f"), glass=mat("#8dc9d6",.28);
+ addMesh(new THREE.BoxGeometry(5,3.15,4.2),plaster,0,1.72,0,g);
+ addMesh(new THREE.BoxGeometry(5.25,.48,4.45),stone,0,.28,0,g);
+ // timber framing on all visible facades
+ for(const x0 of [-2.35,0,2.35]) addMesh(new THREE.BoxGeometry(.16,3.1,.16),timber,x0,1.75,2.12,g);
+ for(const y of [.55,1.15,2.75,3.18]) addMesh(new THREE.BoxGeometry(5.05,.15,.17),timber,0,y,2.13,g);
+ for(const x0 of [-2.2,2.2]) addMesh(new THREE.BoxGeometry(.15,3.0,4.25),timber,x0,1.75,0,g);
+ // steep two-sided tiled roof
+ const left=addMesh(new THREE.BoxGeometry(3.0,.24,4.8),roofMat,-.78,3.65,0,g);left.rotation.z=-.55;
+ const right=addMesh(new THREE.BoxGeometry(3.0,.24,4.8),roofMat,.78,3.65,0,g);right.rotation.z=.55;
+ addMesh(new THREE.BoxGeometry(.18,.22,4.95),timber,0,4.42,0,g);
+ // roof tile rows
+ for(let row=0;row<4;row++) for(let col=0;col<5;col++){
+  const xx=-2.0+col*.82, yy=4.18-row*.22;
+  addMesh(new THREE.BoxGeometry(.72,.055,.72),mat(row%2?"#526e98":"#405b84"),xx,yy,-1.55+row*.94,g,false);
  }
- addMesh(new THREE.BoxGeometry(.85,1.5,.12),mat("#70452d"),0,.75,1.83,g);
+ // doorway and framed windows
+ addMesh(new THREE.BoxGeometry(.9,1.75,.16),timber,0,1.2,2.22,g);
+ addMesh(new THREE.BoxGeometry(.68,1.48,.08),mat("#805333"),0,1.18,2.32,g);
+ for(const xx of [-1.55,1.55]){
+  addMesh(new THREE.BoxGeometry(.86,.95,.14),timber,xx,2.05,2.2,g);
+  addMesh(new THREE.BoxGeometry(.64,.72,.08),glass,xx,2.05,2.29,g);
+  addMesh(new THREE.BoxGeometry(.12,.9,.1),mat("#e6c58b"),xx,2.05,2.36,g);
+  addMesh(new THREE.BoxGeometry(.78,.12,.1),mat("#e6c58b"),xx,2.05,2.36,g);
+ }
+ // chimney, porch and stacked firewood
+ addMesh(new THREE.BoxGeometry(.55,1.35,.55),stone,1.45,4.25,-1.25,g);
+ addMesh(new THREE.BoxGeometry(.68,.16,.68),timber,1.45,4.95,-1.25,g);
+ addMesh(new THREE.BoxGeometry(1.8,.16,.65),timber,0,.35,2.75,g);
+ for(let i=0;i<5;i++)addMesh(new THREE.CylinderGeometry(.09,.09,1.15,7),mat("#a36a3b"),-1.45+i*.18,.55,-2.35,g);
  return g;
 }
-makeHouse(-25,-27,1.05);makeHouse(-34,-34,.82,"#75503d");makeHouse(-19,-39,.9,"#4a6389");makeHouse(28,-45,1.15);makeHouse(37,-52,.82,"#79513b");
+makeHouse(-13,-18,1.12);makeHouse(-23,-24,.88,"#76513b");makeHouse(0,-25,1.0,"#4a6389");makeHouse(13,-20,1.1);makeHouse(23,-27,.9,"#79513b");
+
+// Detailed central keep and defensive stone tower anchor the settlement.
+function makeKeep(x,z){
+ const g=new THREE.Group();g.position.set(x,heightAt(x,z),z);world.add(g);
+ const masonry=mat("#b7a98d"), darkStone=mat("#807968"), blueRoof=mat("#344e79"), timber=mat("#65432c");
+ addMesh(new THREE.BoxGeometry(11,7,8),masonry,0,3.5,0,g);
+ addMesh(new THREE.BoxGeometry(11.3,.45,8.3),darkStone,0,.35,0,g);
+ for(const xx of [-5.35,5.35])for(const zz of [-3.8,3.8]){
+  addMesh(new THREE.CylinderGeometry(1.15,1.3,9,12),masonry,xx,4.5,zz,g);
+  addMesh(new THREE.CylinderGeometry(1.35,1.15,.55,12),darkStone,xx,9.25,zz,g);
+  const cap=addMesh(new THREE.ConeGeometry(1.55,2.1,8),blueRoof,xx,10.55,zz,g);cap.rotation.y=Math.PI/8;
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;addMesh(new THREE.BoxGeometry(.35,.55,.38),darkStone,xx+Math.cos(a)*1.05,9.65,zz+Math.sin(a)*1.05,g);}
+ }
+ const gate=addMesh(new THREE.BoxGeometry(2.1,3.2,.22),timber,0,1.8,4.12,g);
+ addMesh(new THREE.BoxGeometry(2.8,.3,.3),darkStone,0,3.55,4.15,g);
+ for(const xx of [-3.1,0,3.1])for(const yy of [3.2,5.0])addMesh(new THREE.BoxGeometry(.9,1.15,.15),mat("#6f9ca8"),xx,yy,4.12,g);
+ const roof=addMesh(new THREE.ConeGeometry(6.5,3.2,4),blueRoof,0,8.1,0,g);roof.rotation.y=Math.PI/4;
+ return g;
+}
+makeKeep(0,-43);
+
+// A stone well, fenced wheat field and material yard make the village feel lived in.
+const well=new THREE.Group();well.position.set(9,heightAt(9,-8),-8);world.add(well);
+addMesh(new THREE.CylinderGeometry(1.05,1.2,.85,12),mat("#b8aa91"),0,.45,0,well);
+addMesh(new THREE.CylinderGeometry(.72,.72,.08,12),waterMat,0,.9,0,well);
+for(const x of [-.85,.85])addMesh(new THREE.BoxGeometry(.16,1.55,.16),woodMat,x,1.25,0,well);
+addMesh(new THREE.BoxGeometry(2.15,.16,.2),woodMat,0,2.05,0,well);
+const farm=new THREE.Group();farm.position.set(-12,heightAt(-12,5),5);world.add(farm);
+addMesh(new THREE.BoxGeometry(12,.12,9),soilMat,0,.08,0,farm);
+for(let row=0;row<8;row++)for(let col=0;col<12;col++){
+ const stalk=addMesh(new THREE.CylinderGeometry(.035,.05,.8,5),mat("#d7b64d"),-5.2+col*.92,.52,-3.5+row*.95,farm,false);
+ stalk.rotation.z=(Math.random()-.5)*.18;
+ addMesh(new THREE.SphereGeometry(.12,5,4),mat("#e9ce6b"),stalk.position.x,.95,stalk.position.z,farm,false);
+}
+for(const z of [-4.7,4.7])addMesh(new THREE.BoxGeometry(12,.35,.22),woodMat,0,.45,z,farm);
+for(const x of [-6.1,6.1])addMesh(new THREE.BoxGeometry(.22,.35,9),woodMat,x,.45,0,farm);
+
+// Distant layered mountain skyline, giving the valley a strong scenic backdrop.
+const mountainMats=["#8294a0","#718795","#647b87"].map(c=>mat(c));
+for(let i=0;i<13;i++){
+ const x=-100+i*16,z=-105-Math.random()*18,h=24+Math.random()*24,r=12+Math.random()*9;
+ const m=addMesh(new THREE.ConeGeometry(r,h,7),mountainMats[i%3],x,heightAt(x,z)+h*.48,z,world,false);
+ m.rotation.y=Math.random()*Math.PI;
+}
+
 
 // Wild flowers and grass tufts add scale and color.
 const flowerMats=["#fff1cf","#f6d85b","#e78c9b"].map(c=>mat(c));
