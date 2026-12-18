@@ -3,10 +3,10 @@ import * as THREE from "three";
 const canvas = document.querySelector("#world");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#9bd2ef");
-scene.fog = new THREE.Fog("#b7d9d9", 85, 210);
+scene.fog = new THREE.Fog("#b8e1ef", 150, 360);
 
-const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.1, 400);
-camera.position.set(13, 12, 17);
+const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.1, 500);
+camera.position.set(25, 22, 34);
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
 renderer.setSize(innerWidth, innerHeight);
@@ -16,8 +16,8 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18;
 
-scene.add(new THREE.HemisphereLight(0xe7f7ff, 0x647747, 2.0));
-const sun = new THREE.DirectionalLight(0xfff1d2, 3.1);
+scene.add(new THREE.HemisphereLight(0xe7f7ff, 0x78904b, 2.5));
+const sun = new THREE.DirectionalLight(0xfff1d2, 3.8);
 sun.position.set(-35, 55, 24);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -45,7 +45,7 @@ for (let i = 0; i < gp.count; i++) {
   gp.setZ(i, heightAt(x, z));
 }
 groundGeo.computeVertexNormals();
-const ground = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({ color: "#83c94b", roughness: 1, vertexColors: false }));
+const ground = new THREE.Mesh(groundGeo, new THREE.MeshStandardMaterial({ color: "#91d64e", roughness: 1, vertexColors: false }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
 
 function addMesh(geometry, material, x, y, z, parent = world, cast = true) {
@@ -231,9 +231,9 @@ function loop(){
  if(mode==="third"){
   const target=new THREE.Vector3(player.position.x+7,player.position.y+6.5,player.position.z+9);
   camera.position.lerp(target,.085);camera.lookAt(player.position.x,player.position.y+1.1,player.position.z);
- }else{camera.lookAt(player.position.x,0,player.position.z);}
+ }else{camera.lookAt(player.position.x,0,player.position.z-8);}
  renderer.render(scene,camera);
 }
-camera.lookAt(0,0,0);loop();
+camera.lookAt(0,0,-8);loop();
 setTimeout(()=>ui("loading").classList.add("hidden"),900);
 addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));});
