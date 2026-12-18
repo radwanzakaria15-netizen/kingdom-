@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#17251d">
+  <title>KINGDOMS | الممالك</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game">
+    <canvas id="world"></canvas>
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark">♜</span><div><b>KINGDOMS</b><small>الممالك</small></div></div>
+      <div class="resources">
+        <div class="resource"><span>🪵</span><b id="wood">30</b></div>
+        <div class="resource"><span>🪨</span><b id="stone">20</b></div>
+        <div class="resource"><span>🌾</span><b id="food">15</b></div>
+        <div class="resource"><span>👷</span><b id="workers">4</b></div>
+      </div>
+      <button class="icon-btn" id="saveBtn" title="حفظ">💾</button>
+    </div>
+
+    <div class="left-tools">
+      <button class="tool active" data-tool="select" title="تحديد">⌖</button>
+      <button class="tool" data-tool="camp" title="مخيم">⛺</button>
+      <button class="tool" data-tool="house" title="منزل">⌂</button>
+      <button class="tool" data-tool="well" title="بئر">◉</button>
+      <button class="tool" data-tool="lumber" title="ورشة نجارة">🪓</button>
+    </div>
+
+    <div class="right-panel">
+      <div class="panel-head"><span>إدارة المستوطنة</span><span class="live-dot"></span></div>
+      <div class="stats">
+        <div><small>السكان</small><b id="population">4</b></div>
+        <div><small>المباني</small><b id="buildings">0</b></div>
+      </div>
+      <div class="panel-section">
+        <label>وضع الكاميرا</label>
+        <div class="segmented">
+          <button id="isoBtn" class="selected">استراتيجية</button>
+          <button id="thirdBtn">تجول</button>
+        </div>
+      </div>
+      <div class="panel-section">
+        <label>البناء</label>
+        <p id="toolDescription">اختر موقعاً أو انقر على أحد عناصر العالم.</p>
+        <div class="cost" id="cost">حدد مبنى من الشريط الجانبي.</div>
+      </div>
+      <div class="panel-section">
+        <label>المهام</label>
+        <div class="task"><span class="task-icon">🪵</span><span>جمع الأخشاب</span><b id="woodTask">جاهز</b></div>
+        <div class="task"><span class="task-icon">🪨</span><span>جمع الحجارة</span><b>متاح</b></div>
+      </div>
+      <button class="primary-btn" id="gatherBtn">جمع الموارد القريبة</button>
+    </div>
+
+    <div class="bottom-hint" id="hint">اسحب لتحريك الكاميرا • عجلة/قرصان للتقريب • اختر مبنى ثم انقر على الأرض</div>
+    <div class="toast" id="toast"></div>
+    <div class="loading" id="loading"><div class="loader"></div><b>تهيئة عالم KINGDOMS</b><small>يتم إنشاء الوادي والغابة والمستوطنة...</small></div>
+    <div class="mobile-controls">
+      <div class="stick" id="stick"><span></span></div>
+      <button id="modeToggle">تبديل الكاميرا</button>
+    </div>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
