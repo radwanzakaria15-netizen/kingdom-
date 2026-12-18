@@ -30,6 +30,7 @@ const mat = (color, roughness = 1) => new THREE.MeshStandardMaterial({ color, ro
 const grassMat = mat("#75b943"), grassLight = mat("#91cf50"), grassDark = mat("#4d963b");
 const soilMat = mat("#b58a52"), stoneMat = mat("#858b83"), woodMat = mat("#80502e");
 const leafMats = ["#388b3e", "#4b9e43", "#62ad49", "#2f773b"].map(c => mat(c));
+const resources = [];
 const waterMat = new THREE.MeshStandardMaterial({ color: "#35a9c5", roughness: 0.22, metalness: 0.08, transparent: true, opacity: 0.91 });
 const world = new THREE.Group(); scene.add(world);
 
@@ -71,12 +72,12 @@ for(let i=0;i<210;i++){
   const x=(Math.random()-.5)*190,z=(Math.random()-.5)*190;
   if(Math.abs(x)<13 && z>-32 && z<18) continue;
   if(Math.abs(x)<9 && Math.abs(z)<14) continue;
-  makeTree(x,z,.72+Math.random()*.85);
+  const tree = makeTree(x,z,.72+Math.random()*.85); resources.push({kind:"wood",mesh:tree,amount:5});
 }
 for(let i=0;i<75;i++){
   const x=(Math.random()-.5)*170,z=(Math.random()-.5)*170;
   if(Math.abs(x)<14 && Math.abs(z)<20) continue;
-  makeRock(x,z,.25+Math.random()*.65);
+  const rock = makeRock(x,z,.25+Math.random()*.65); resources.push({kind:"stone",mesh:rock,amount:4});
 }
 
 // A winding stream with raised grassy banks.
@@ -178,7 +179,7 @@ const sword=addMesh(new THREE.BoxGeometry(.09,.85,.12),mat("#d8e2e8"),.62,1.05,.
 addMesh(new THREE.BoxGeometry(.35,.09,.16),gold,.62,.62,.15,player).rotation.z=-.35;
 
 let mode="iso",tool="select",wood=30,stone=20,food=15,workers=4,buildings=0,drag=null,move={x:0,z:0};
-const built=[],resources=[];
+const built=[];
 const ui=id=>document.getElementById(id);
 function refresh(){ui("wood").textContent=wood;ui("stone").textContent=stone;ui("food").textContent=food;ui("workers").textContent=workers;ui("population").textContent=workers;ui("buildings").textContent=buildings;}
 function toast(s){ui("toast").textContent=s;ui("toast").classList.add("show");setTimeout(()=>ui("toast").classList.remove("show"),1800);}
