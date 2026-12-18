@@ -66,7 +66,7 @@ function makeTree(x, z, scale = 1) {
 }
 function makeRock(x,z,s=1) {
   const r=addMesh(new THREE.DodecahedronGeometry(s,0),stoneMat,x,heightAt(x,z)+s*.45,z);
-  r.rotation.set(Math.random(),Math.random(),Math.random()); r.scale.y=.65;
+  r.rotation.set(Math.random(),Math.random(),Math.random()); r.scale.y=.65; return r;
 }
 for(let i=0;i<210;i++){
   const x=(Math.random()-.5)*190,z=(Math.random()-.5)*190;
