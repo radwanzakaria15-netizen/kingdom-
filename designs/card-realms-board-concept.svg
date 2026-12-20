@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#183c61"/><stop offset="1" stop-color="#8ab6c5"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#8d542b"/><stop offset="1" stop-color="#382116"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#a5d66c"/><stop offset="1" stop-color="#4e8b43"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4d9ed8"/><stop offset="1" stop-color="#163d72"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ef8061"/><stop offset="1" stop-color="#8e2e2d"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f2e8ce"/><stop offset="1" stop-color="#9a927f"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+ <pattern id="tiles" width="90" height="52" patternUnits="userSpaceOnUse"><path d="M0 0L45 26 90 0M45 26V52" fill="none" stroke="#d8eaa0" stroke-opacity=".26" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<path d="M0 360L150 135 245 270 360 80 510 310 650 115 790 300 930 90 1100 280 1200 150V900H0Z" fill="#284d50"/>
+<path d="M0 440L150 230 260 365 380 190 520 400 680 200 820 390 980 190 1120 380 1200 280V900H0Z" fill="#376b58"/>
+<g opacity=".55" fill="#e6f0d5"><path d="M120 275l30-140 42 90-22-5-20 38zM355 220l25-140 46 100-24-8-22 35zM655 245l25-130 42 94-23-6-21 35zM935 245l28-155 50 105-28-8-20 42z"/></g>
+<ellipse cx="600" cy="650" rx="490" ry="175" fill="#071b20" opacity=".45" filter="url(#shadow)"/>
+<!-- raised wooden table -->
+<path d="M110 310L1010 235 1140 680 245 800Z" fill="url(#wood)" stroke="#d8a15b" stroke-width="18" stroke-linejoin="round"/>
+<path d="M140 320L1000 258 1105 650 260 765Z" fill="#315f3c" stroke="#4a2c1c" stroke-width="8"/>
+<!-- playable board -->
+<path d="M170 345L980 286 1070 625 285 735Z" fill="url(#grass)" stroke="#d0b17a" stroke-width="5"/>
+<path d="M170 345L980 286 1070 625 285 735Z" fill="url(#tiles)"/>
+<!-- river with widened gap between castle and bridge -->
+<path d="M130 535C330 460 420 510 565 555S830 650 1125 505" fill="none" stroke="#0c5772" stroke-width="86" stroke-linecap="round"/>
+<path d="M130 528C330 453 420 503 565 548S830 643 1125 498" fill="none" stroke="#38b9d4" stroke-width="66" stroke-linecap="round"/>
+<path d="M150 518C330 462 430 505 565 540S840 635 1100 495" fill="none" stroke="#b1f2e7" stroke-opacity=".5" stroke-width="7"/>
+<!-- bridge -->
+<g transform="translate(575 553) rotate(8)">
+ <rect x="-112" y="-37" width="224" height="74" rx="9" fill="#5a321d" stroke="#d6a15d" stroke-width="8"/>
+ <path d="M-82-30V30M-42-30V30M0-30V30M42-30V30M82-30V30" stroke="#d8a66b" stroke-width="8"/>
+ <path d="M-112-44H112M-112 44H112" stroke="#e8c68b" stroke-width="10"/>
+ <path d="M-112-43L-112-75M112-43L112-75" stroke="#9a6a3e" stroke-width="9"/>
+</g>
+<!-- far castle, redesigned with tall elegant towers -->
+<g transform="translate(865 390)">
+ <ellipse cx="0" cy="90" rx="150" ry="35" fill="#16351f" opacity=".35"/>
+ <path d="M-110 5H110V95H-110Z" fill="url(#stone)" stroke="#6b6254" stroke-width="5"/>
+ <path d="M-72-50H-35V95H-72ZM35-50H72V95H35Z" fill="#c9c0a9" stroke="#6b6254" stroke-width="5"/>
+ <path d="M-84-50L-54-115-23-50ZM23-50L54-115 84-50Z" fill="url(#blue)" stroke="#172f4b" stroke-width="6"/>
+ <path d="M-20-5H20V95H-20Z" fill="#68452f" stroke="#3d2b20" stroke-width="5"/>
+ <path d="M-20 95V40Q0 12 20 40V95" fill="#34291f"/>
+ <rect x="-9" y="48" width="18" height="47" fill="#8c6038"/>
+ <path d="M-100 8H100M-100 35H100" stroke="#eee2c7" stroke-width="5"/>
+ <path d="M-115 0L-115-45  -80-45 -80 0M80 0V-45H115V0" fill="#d7cdb8" stroke="#6b6254" stroke-width="5"/>
+ <path d="M-124-45L-98-94-72-45ZM72-45L98-94 124-45Z" fill="url(#blue)" stroke="#17334e" stroke-width="5"/>
+ <path d="M0-120V-178" stroke="#e9d29a" stroke-width="5"/><path d="M0-177L55-162 0-145Z" fill="#2468a5"/>
+ <rect x="-100" y="50" width="30" height="36" rx="4" fill="#1e5a91"/><rect x="70" y="50" width="30" height="36" rx="4" fill="#1e5a91"/>
+ <path d="M-92 58L-77 78-62 58" fill="none" stroke="#f3d58d" stroke-width="4"/>
+</g>
+<!-- near castle -->
+<g transform="translate(330 625)">
+ <ellipse cx="0" cy="85" rx="145" ry="32" fill="#16351f" opacity=".35"/>
+ <path d="M-110 5H110V90H-110Z" fill="url(#stone)" stroke="#6b6254" stroke-width="5"/>
+ <path d="M-72-45H-35V90H-72ZM35-45H72V90H35Z" fill="#c9c0a9" stroke="#6b6254" stroke-width="5"/>
+ <path d="M-84-45L-54-110-23-45ZM23-45L54-110 84-45Z" fill="url(#red)" stroke="#4c2526" stroke-width="6"/>
+ <path d="M-20-5H20V90H-20Z" fill="#68452f" stroke="#3d2b20" stroke-width="5"/>
+ <path d="M-20 90V40Q0 12 20 40V90" fill="#34291f"/>
+ <path d="M-100 8H100M-100 35H100" stroke="#eee2c7" stroke-width="5"/>
+ <path d="M-115 0V-42H-80V0M80 0V-42H115V0" fill="#d7cdb8" stroke="#6b6254" stroke-width="5"/>
+ <path d="M-124-42L-98-92-72-42ZM72-42L98-92 124-42Z" fill="url(#red)" stroke="#4c2526" stroke-width="5"/>
+ <path d="M0-115V-165" stroke="#e9d29a" stroke-width="5"/><path d="M0-164L55-149 0-132Z" fill="#b63e39"/>
+</g>
+<!-- farms and trees -->
+<g fill="#275b37" stroke="#183d2a" stroke-width="4">
+ <path d="M460 370l35-95 35 95zM475 345l25-75 25 75zM520 425l30-85 30 85zM980 450l35-95 35 95zM700 700l30-85 30 85zM220 430l30-75 30 75z"/>
+</g>
+<g fill="#8cbe63"><circle cx="450" cy="400" r="8"/><circle cx="520" cy="460" r="7"/><circle cx="1010" cy="470" r="8"/><circle cx="740" cy="700" r="7"/></g>
+<!-- title plaque -->
+<path d="M340 85L405 35H795L860 85 830 180H370Z" fill="#112a45" stroke="#d9a54d" stroke-width="9"/>
+<path d="M390 92H810L785 155H415Z" fill="#1b4565" stroke="#e9c77c" stroke-width="4"/>
+<text x="600" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="54" font-weight="bold" fill="#f7d78c" stroke="#53361b" stroke-width="2">CARD REALMS</text>
+<text x="600" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#fff1d0">حرب الممالك</text>
+<text x="600" y="855" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#f4dfb4">استراتيجية • أراضٍ • قلاع • بطاقات</text>
+</svg>
