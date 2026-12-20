@@ -84,11 +84,40 @@ function river(){box(17.2,.08,1.45,water,0,.36,0);for(let z of [-.82,.82])box(17
 river();
 for(let x=-1.8;x<=1.8;x+=.48)box(.45,.18,2.15,mat(0x98633b),x,.5,0);
 for(let z of [-1,1]){box(4,.35,.13,wood,0,.62,z);for(let x=-1.8;x<=1.8;x+=.6)box(.13,.52,.13,edge,x,.82,z)}
-// Six clear territory plots, three for each player
-for(let side=0;side<2;side++)for(let lane=0;lane<3;lane++){const x=(lane-1)*5.15,z=side?3.15:-3.15;const platform=add(new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.3,.2,6),mat(side?0x92545b:0x507b48)));platform.position.set(x,.48,z);platform.rotation.y=Math.PI/6;const ring=add(new THREE.Mesh(new THREE.TorusGeometry(1.13,.045,8,32),gold));ring.rotation.x=Math.PI/2;ring.position.set(x,.6,z)}
-// Compact castle miniatures at opposite ends of the board
-function castle(z,team){const g=new THREE.Group(),w=team?pink:wall,r=team?mat(0x443e58):roof;box(2.5,1.25,1.55,w,0,.95,z,g);for(const x of [-1,1])for(const zz of [-.55,.55]){const t=add(new THREE.Mesh(new THREE.CylinderGeometry(.34,.4,1.9,8),w),g);t.position.set(x,1.05,z+zz);const cap=add(new THREE.Mesh(new THREE.ConeGeometry(.43,.7,7),r),g);cap.position.set(x,2.35,z+zz)}box(.5,.8,.07,mat(0x392820),0,.75,z+.81,g);const flag=add(new THREE.Mesh(new THREE.BoxGeometry(.65,.35,.05),team?mat(0xa94e65):mat(0x477e54)),g);flag.position.set(.4,2.9,z);g.position.z=0;scene.add(g)}
-castle(-4.65,0);castle(4.65,1);
+// The old circular pads in front of the castles are removed: the central board stays open.
+ // Move the castles farther from the bridge to create a broad, readable tactical approach.
+ // Ornate keeps use layered stone walls, tall corner towers, battlements and distinct royal roofs.
+function castle(z,team){
+ const g=new THREE.Group(),w=team?mat(0xbda1a0):mat(0xd8c7a6),trim=mat(0x786b5a),r=team?mat(0x8b3445,.55):mat(0x254f83,.5),dark=mat(0x38271e),banner=team?mat(0xb83d45):mat(0x2864a1);
+ // broad stone plinth and elevated courtyard
+ box(3.5,.28,2.55,edge,0,.48,z,g);
+ box(3.15,.22,2.2,trim,0,.7,z,g);
+ // central keep with stepped upper parapet
+ box(2.25,1.75,1.65,w,0,1.58,z,g);
+ box(2.4,.18,1.78,trim,0,2.5,z,g);
+ // arched main gate, dark recess and golden portcullis bars
+ box(.72,1.05,.08,dark,0,1.18,z+.86,g);
+ const arch=add(new THREE.Mesh(new THREE.TorusGeometry(.36,.09,8,18,Math.PI),gold),g);arch.position.set(0,1.73,z+.91);arch.rotation.z=Math.PI;
+ for(let q=-2;q<=2;q++)box(.035,.7,.04,gold,q*.13,1.18,z+.95,g);
+ // four tall corner towers, with layered roofs and gold finials
+ for(const x of [-1.35,1.35])for(const zz of [-.9,.9]){
+  box(.82,2.15,.82,w,x,1.62,z+zz,g);
+  box(.9,.16,.9,trim,x,2.72,z+zz,g);
+  const cap=add(new THREE.Mesh(new THREE.ConeGeometry(.62,1.05,8),r),g);cap.position.set(x,3.28,z+zz);
+  const fin=add(new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),gold),g);fin.position.set(x,3.83,z+zz);
+  for(let k=-1;k<=1;k++)box(.16,.25,.16,w,x+k*.25,2.88,z+zz,g);
+ }
+ // battlements along the central keep roof
+ for(let x=-.9;x<=.91;x+=.36)box(.18,.25,.22,w,x,2.68,z-.72,g);
+ // royal banner on the front wall
+ box(.48,.72,.07,banner,.85,1.8,z+.87,g);
+ const pole=box(.045,.95,.045,gold,.85,2.35,z+.9,g);
+ const emblem=add(new THREE.Mesh(new THREE.OctahedronGeometry(.16),gold),g);emblem.position.set(.85,1.82,z+.94);
+ // approach stair facing the bridge
+ for(let s=0;s<4;s++)box(1.35,.13,.28,edge,0,.55+s*.13,z+(team?-1:1)*(1.45+s*.23),g);
+ g.position.y=0;scene.add(g);
+}
+castle(-5.05,0);castle(5.05,1);
 // Decorative small forest clusters stay inside the board perimeter
 const greens=[mat(0x245638),mat(0x326d40),mat(0x4b8746)];
 function tree(x,z,s){const g=new THREE.Group();const trunk=add(new THREE.Mesh(new THREE.CylinderGeometry(.09*s,.14*s,.65*s,7),wood),g);trunk.position.y=.4*s;for(let k=0;k<3;k++){const crown=add(new THREE.Mesh(new THREE.IcosahedronGeometry(.42*s,1),greens[(k+Math.floor(Math.random()*3))%3]),g);crown.position.set((Math.random()-.5)*.12*s,(.78+k*.27)*s,0)}g.position.set(x,.38,z);scene.add(g)}
