@@ -19,8 +19,8 @@
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="logo"><div class="crest">♜</div><div><b>CARD REALMS</b><small>حرب الممالك · صراع العروش</small></div></div><div><button class="btn" id="restart">إعادة المعركة ↻</button></div></header>
-<section class="players"><div class="player"><span class="crestmini">🏰</span><div><b>مملكتك</b><small>حماة التاج</small></div><strong class="life" id="plife">♥ 20</strong></div><div class="turn" id="turn">دورك الآن<small>خطط لعبور الجسر</small></div><div class="player enemy"><span class="crestmini">🏯</span><div><b>مملكة الخصم</b><small>جيش العدو</small></div><strong class="life" id="elife">♥ 20</strong></div></section>
-<section id="world3d" aria-label="ساحة المعركة ثلاثية الأبعاد"><div class="world-label">CARD REALMS · ميدان الممالك</div><div class="world-help">المس أرضك أو أرض الخصم لتحديد الخانة</div></section><section class="board" id="legacyBoard"><div class="battlefield">
+<section class="players"><div class="player"><span class="crestmini">🏰</span><div><b>مملكتك</b><small>حماة التاج</small></div><strong class="life" id="plife">♥ 20</strong></div><div class="turn" id="turn">دورك الآن<small>سيطر على مناطق الخصم</small></div><div class="player enemy"><span class="crestmini">🏯</span><div><b>مملكة الخصم</b><small>جيش العدو</small></div><strong class="life" id="elife">♥ 20</strong></div></section>
+<section id="world3d" aria-label="ساحة المعركة ثلاثية الأبعاد"><div class="world-label">CARD REALMS · طاولة المعركة الاستراتيجية</div><div class="world-help">اختر إحدى مناطق اللوحة لتحريك وحداتك</div></section><section class="board" id="legacyBoard"><div class="battlefield">
 <div class="territory"><div class="landhead">أرض الخصم</div><div class="castle"><span>🏯</span> قلعة الملك الخصم</div><div class="slots" id="enemySlots"></div></div>
 <div class="river"><b>النهر الفاصل</b><div class="bridge">🌉</div><small>الجسر الملكي</small></div>
 <div class="territory foe"><div class="landhead">أرضك ومملكتك</div><div class="castle"><span>🏰</span> قلعتك الملكية</div><div class="slots" id="mySlots"></div></div>
@@ -50,7 +50,7 @@ let G;
 function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1900)}
 function copyUnit(u,owner){return {...u,owner,uid:Math.random().toString(36).slice(2),moved:false}}
 function draw(){if(G.hand.length<8){let pool=units.filter(u=>u.cost>0);let u=pool[Math.random()*pool.length|0];G.hand.push({...u,uid:Math.random().toString(36).slice(2)})}}
-function newGame(){G={round:1,turn:'p',energy:3,max:3,hp:{p:20,e:20},hand:[],selected:null,move:null,over:false,res:{food:6,wood:6,water:4,stone:4,gold:8},lands:[{type:'farm',name:'زراعية',icon:'🌾',desc:landTypes.farm.desc,ready:0}],landSelected:0,board:{p:Array(3).fill(null),e:Array(3).fill(null)}};G.board.p[1]=copyUnit(units[0],'p');G.board.e[1]=copyUnit(units[0],'e');for(let i=0;i<7;i++)draw();$('#modal').classList.add('hide');render();toast('بدأت المعركة! احمِ ملكك وخطط لعبور الجسر.')}
+function newGame(){G={round:1,turn:'p',energy:3,max:3,hp:{p:20,e:20},hand:[],selected:null,move:null,over:false,res:{food:6,wood:6,water:4,stone:4,gold:8},lands:[{type:'farm',name:'زراعية',icon:'🌾',desc:landTypes.farm.desc,ready:0}],landSelected:0,board:{p:Array(3).fill(null),e:Array(3).fill(null)}};G.board.p[1]=copyUnit(units[0],'p');G.board.e[1]=copyUnit(units[0],'e');for(let i=0;i<7;i++)draw();$('#modal').classList.add('hide');render();toast('بدأت المعركة! احمِ ملكك وسيطر على مناطق الخصم.')}
 function render(){ $('#plife').textContent='♥ '+G.hp.p;$('#elife').textContent='♥ '+G.hp.e;$('#energy').textContent=G.energy+' / '+G.max;$('#turn').innerHTML=(G.turn==='p'?'دورك الآن':'دور الخصم')+'<small>'+(G.turn==='p'?'خطط لعبور الجسر':'الخصم يتحرك')+'</small>';$('#count').textContent=G.hand.length+' بطاقات في يدك';drawSide('p');drawSide('e');drawHand();landRender();$('#end').disabled=G.turn!=='p'}
 function drawSide(side){let root=side==='p'?$('#mySlots'):$('#enemySlots');root.innerHTML='';G.board[side].forEach((u,i)=>{let s=document.createElement('div');s.className='slot'+(G.selected&&G.selected.side===side&&G.selected.i===i?' active':'');s.innerHTML='<small>ممر '+(i+1)+'</small>';s.onclick=()=>slotClick(side,i);if(u){let p=document.createElement('div');p.className='piece '+(side==='e'?'foePiece ':'')+(G.selected&&G.selected.side===side&&G.selected.i===i?'selected':'');p.innerHTML='<span class="emoji">'+u.icon+'</span><b>'+u.name+'</b><small>⚔ '+u.atk+' · ♥ '+u.hp+'</small>';p.onclick=e=>{e.stopPropagation();pick(side,i)};s.innerHTML='';s.append(p)}root.append(s)})}
 function drawHand(){let root=$('#hand');root.innerHTML='';G.hand.forEach(c=>{let el=document.createElement('div');el.className='card'+(G.card===c.uid?' sel':'');el.innerHTML='<div class="cardtop"><span>'+c.role.split(' ')[0]+'</span><span class="cost">'+c.cost+'</span></div><div class="cardart">'+c.icon+'</div><div class="cardname">'+c.name+'</div><div class="carddesc">'+c.role+'</div><div class="cardstats">⚔ '+c.atk+'　♥ '+c.hp+'　↗ '+c.move+'</div>';el.onclick=()=>choose(c);root.append(el)})}
@@ -61,52 +61,44 @@ function attack(a,b,side,i){let dmg=a.atk;if(a.id==='knight'&&b.id==='queen')dmg
 function endTurn(){if(G.turn!=='p'||G.over)return;G.card=null;G.selected=null;G.turn='e';render();setTimeout(enemyTurn,650)}
 function enemyTurn(){if(G.over)return;let free=G.board.e.map((u,i)=>u?null:i).filter(x=>x!==null);let pool=units.filter(u=>u.cost>0&&u.cost<=G.max);if(free.length){let c=pool[Math.random()*pool.length|0],i=free[Math.random()*free.length|0];if(c.id!=='maid'||!G.board.p.some(u=>u?.id==='queen'))G.board.e[i]=copyUnit(c,'e')}
 G.board.e.forEach((u,i)=>{if(!u||u.id==='king')return;let lane=G.board.p[i];if(lane){attack(u,lane,'p',i)}else if(i===1||Math.random()>.45){let target=G.board.p.findIndex(x=>!x);if(target>=0&&u.id!=='servant'&&u.id!=='donkey'){G.board.p[target]=u;G.board.e[i]=null;u.moved=true;if(u.id==='maid'&&!G.board.p.some(x=>x?.id==='queen')){G.hp.p-=5;toast('تسللت الجارية إلى قلعتك!')}}else if(u.atk>0)G.hp.p-=u.atk}});if(G.hp.p<=0){finish(false);return}G.turn='p';G.round++;G.lands.forEach(l=>{if(l.ready&&l.ready<=G.round){l.ready=0;toast('اكتمل تجهيز أرض '+l.name+'.')}});G.res.food+=1;G.res.wood+=1;G.max=Math.min(9,G.max+1);G.energy=G.max;G.board.p.concat(G.board.e).forEach(u=>{if(u)u.moved=false});draw();draw();render();landRender();toast('عاد الدور إليك.')}
-function finish(win){G.over=true;$('#result').textContent=win?'انتصرت! سقطت قلعة الخصم.':'خسرت المعركة';$('#resultText').textContent=win?'نجحت خطتك ووصل جيشك إلى قلب المملكة.':'حاول حماية الملك والسيطرة على الجسر في المعركة القادمة.';$('#modal').classList.remove('hide')}
+function finish(win){G.over=true;$('#result').textContent=win?'انتصرت! اكتملت السيطرة على أرض الخصم.':'خسرت المعركة';$('#resultText').textContent=win?'نجحت في السيطرة على مناطق الخصم.':'حاول تنظيم وحداتك والسيطرة على اللوحة في المعركة القادمة.';$('#modal').classList.remove('hide')}
 $('#end').onclick=endTurn;$('#restart').onclick=newGame;newGame();
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.querySelector('#world3d');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c9d8);scene.fog=new THREE.FogExp2(0x91c9d8,.018);
-const camera=new THREE.PerspectiveCamera(35,1,.1,120);camera.position.set(13,19,22);camera.lookAt(0,0,0);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xe6f7ff,0x38553a,2.15));
-const sun=new THREE.DirectionalLight(0xffedc4,3.5);sun.position.set(-12,22,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:.5,far:65});sun.shadow.bias=-.00025;scene.add(sun);
-const mat=(color,rough=1,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
-const grass=mat(0x7eae4b),grass2=mat(0x8fbd55),soil=mat(0x71543b),stone=mat(0x817d70),stone2=mat(0xa69a82),wood=mat(0x71472b),gold=mat(0xd9ae58,.35,.35),riverMat=new THREE.MeshStandardMaterial({color:0x168ebc,roughness:.18,metalness:.08});
-function add(mesh,parent=scene){mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
-const ground=add(new THREE.Mesh(new THREE.BoxGeometry(31,.65,31),soil));ground.position.y=-.48;
-const fieldShape=new THREE.Shape();fieldShape.moveTo(0,8.2);fieldShape.lineTo(8.2,0);fieldShape.lineTo(0,-8.2);fieldShape.lineTo(-8.2,0);fieldShape.closePath();
-const field=add(new THREE.Mesh(new THREE.ShapeGeometry(fieldShape),grass));field.rotation.x=-Math.PI/2;field.position.y=-.12;
-const rimShape=new THREE.Shape();rimShape.moveTo(0,8.65);rimShape.lineTo(8.65,0);rimShape.lineTo(0,-8.65);rimShape.lineTo(-8.65,0);rimShape.closePath();
-const rim=add(new THREE.Mesh(new THREE.ShapeGeometry(rimShape),mat(0x477b42)));rim.rotation.x=-Math.PI/2;rim.position.y=-.2;
-// softly varied checker tiles in the playable meadow
-for(let x=-7;x<=7;x++)for(let z=-7;z<=7;z++){if(Math.abs(x)+Math.abs(z)>8)continue;let t=add(new THREE.Mesh(new THREE.PlaneGeometry(.98,.98),mat((x+z)%2?0x86b94e:0x80b249)));t.rotation.x=-Math.PI/2;t.position.set(x,.005,z);t.receiveShadow=true;t.castShadow=false}
-// water channels, with broad curved ribbon geometry
-function river(points,width){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const verts=[],inds=[];const N=100;for(let i=0;i<=N;i++){const p=curve.getPoint(i/N),t=curve.getTangent(i/N),side=new THREE.Vector3(-t.z,0,t.x).normalize();for(let s of [-1,1]){const v=p.clone().addScaledVector(side,width/2*s);verts.push(v.x,v.y,v.z)}if(i<N){let a=i*2;inds.push(a,a+1,a+2,a+1,a+3,a+2)}}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(inds);geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x168cba,roughness:.2,metalness:.12,side:THREE.DoubleSide}));scene.add(m);return m}
-river([[-15,.02,9],[-12,.02,7],[-10,.02,4],[-9,.02,1],[-10,.02,-2],[-13,.02,-5],[-15,.02,-8]],2.25);
-river([[4,.02,-14],[7,.02,-12],[10,.02,-10],[12,.02,-7],[13,.02,-4]],1.8);
-river([[12,.02,3],[14,.02,5],[16,.02,8]],1.4);
-// banks and rocky cliffs
-for(let i=0;i<58;i++){const a=Math.random()*Math.PI*2,r=10.4+Math.random()*5.2,x=Math.cos(a)*r,z=Math.sin(a)*r;const h=.8+Math.random()*2.8;let b=add(new THREE.Mesh(new THREE.DodecahedronGeometry(.7+Math.random()*.9,1),i%3?stone:stone2));b.position.set(x,h*.35,z);b.scale.set(1.25,h,1.05)}
-// forest ring with varied crowns and trunks
-const greens=[0x225d37,0x2d7440,0x3d8844,0x57994a,0x6ba84e].map(c=>mat(c));
-function tree(x,z,s){const g=new THREE.Group();const tr=add(new THREE.Mesh(new THREE.CylinderGeometry(.11*s,.19*s,.9*s,7),wood),g);tr.position.y=.45*s;for(let j=0;j<3;j++){const crown=add(new THREE.Mesh(new THREE.IcosahedronGeometry((.57-j*.075)*s,1),greens[(Math.random()*greens.length)|0]),g);crown.position.set((Math.random()-.5)*.16*s,(.85+j*.34)*s,(Math.random()-.5)*.16*s)}g.position.set(x,0,z);scene.add(g)}
-for(let i=0;i<360;i++){const a=Math.random()*Math.PI*2,r=9.2+Math.random()*5.7,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<8.5&&Math.abs(z)<8.5)continue;tree(x,z,.72+Math.random()*.8)}
-for(let i=0;i<110;i++){let a=Math.random()*Math.PI*2,r=8.1+Math.random()*2.5,x=Math.cos(a)*r,z=Math.sin(a)*r;let shrub=add(new THREE.Mesh(new THREE.IcosahedronGeometry(.22+Math.random()*.3,1),greens[(Math.random()*greens.length)|0]));shrub.position.set(x,.2,z)}
-// castle architecture with towers, crenellations, arched gate and roofs
-function castle(x,z,team){const g=new THREE.Group(),wall=mat(team?0xb58a70:0xc7b184),roof=mat(team?0x5e4551:0x66513c),dark=mat(0x382b24);function box(w,h,d,m,px,py,pz){let o=add(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m),g);o.position.set(px,py,pz);return o}box(3.1,1.65,2.6,wall,0,.85,0);box(3.35,.25,2.85,mat(0x77634a),0,1.72,0);for(let dx of [-1.22,1.22])for(let dz of [-.95,.95]){let t=add(new THREE.Mesh(new THREE.CylinderGeometry(.42,.48,2.35,10),wall),g);t.position.set(dx,1.18,dz);let r=add(new THREE.Mesh(new THREE.ConeGeometry(.57,.82,8),roof),g);r.position.set(dx,2.72,dz);for(let k=0;k<4;k++)box(.16,.3,.16,wall,dx-.3+k*.2,2.35,dz)}let gate=box(.75,1.1,.08,dark,0,.55,1.34);let flagpole=add(new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.2,6),gold),g);flagpole.position.set(.0,3.35,0);let flag=add(new THREE.Mesh(new THREE.PlaneGeometry(.7,.42),mat(team?0xa34f5b:0x3e7b55)),g);flag.position.set(.37,3.58,0);g.position.set(x,0,z);scene.add(g)}
-castle(0,7.0,0);castle(0,-7.0,1);
-// bridge deck and rails crossing a narrow channel through the center
-const bridge=new THREE.Group();for(let i=0;i<11;i++){let p=add(new THREE.Mesh(new THREE.BoxGeometry(3.15,.16,.34),wood),bridge);p.position.set(0,.34,-1.7+i*.34)}for(let x of [-1.55,1.55]){let rail=add(new THREE.Mesh(new THREE.BoxGeometry(.13,.48,3.8),wood),bridge);rail.position.set(x,.58,0);for(let z=-1.65;z<=1.7;z+=.55){let post=add(new THREE.Mesh(new THREE.BoxGeometry(.18,.7,.18),wood),bridge);post.position.set(x,.65,z)}}bridge.position.set(0,0,0);scene.add(bridge);
-// Three territory platforms on each half, glowing subtle gold rims
-const pads=[];for(let side=0;side<2;side++)for(let lane=0;lane<3;lane++){let x=(lane-1)*2.15,z=side? -4.0:4.0;let p=add(new THREE.Mesh(new THREE.CylinderGeometry(.88,.98,.18,8),mat(side?0x9d6665:0x648b4e)));p.position.set(x,.16,z);p.rotation.y=Math.PI/8;pads.push(p);let ring=add(new THREE.Mesh(new THREE.TorusGeometry(.77,.035,8,32),gold));ring.rotation.x=Math.PI/2;ring.position.set(x,.27,z)}
-// Small boulders and moss along the clearing edge
-for(let i=0;i<50;i++){let a=Math.random()*Math.PI*2,r=8.1+Math.random()*.9,b=add(new THREE.Mesh(new THREE.DodecahedronGeometry(.12+Math.random()*.22,1),i%2?stone:stone2));b.position.set(Math.cos(a)*r,.1,Math.sin(a)*r)}
-// interactive map picking maps the isometric field to the hidden functional slots
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x142b2b);scene.fog=new THREE.Fog(0x142b2b,26,48);
+const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(11,16,19);camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xfff1d5,0x243b39,2));
+const sun=new THREE.DirectionalLight(0xffe2b0,3);sun.position.set(-8,18,9);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14});scene.add(sun);
+const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const wood=mat(0x533522),edge=mat(0x9a693d),gold=mat(0xd9b46d,.3,.55),grass=mat(0x668c4b),grass2=mat(0x789e55),pink=mat(0x9b5965),water=mat(0x238db0,.22,.12),stone=mat(0x77766b),wall=mat(0xc9ae82),roof=mat(0x5b4140);
+function add(g,p=scene){g.castShadow=true;g.receiveShadow=true;p.add(g);return g}
+function box(w,h,d,m,x,y,z,p=scene){const o=add(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m),p);o.position.set(x,y,z);return o}
+const base=box(19,.65,13,wood,0,-.48,0);base.material=wood;
+box(18.7,.16,12.7,edge,0,-.08,0);box(18.1,.18,12.1,mat(0x27352e),0,.04,0);
+const field=box(17.4,.24,11.4,grass,0,.18,0);
+for(let x=-8.3;x<=8.3;x+=.55){for(let z=-5.3;z<=5.3;z+=.55){if(Math.abs(z)<.82)continue;const tile=box(.53,.035,.53,((Math.round(x*2)+Math.round(z*2))%2)?grass:grass2,x,.315,z);tile.castShadow=false}}
+function river(){box(17.2,.08,1.45,water,0,.36,0);for(let z of [-.82,.82])box(17.3,.12,.12,stone,0,.39,z)}
+river();
+for(let x=-1.8;x<=1.8;x+=.48)box(.45,.18,2.15,mat(0x98633b),x,.5,0);
+for(let z of [-1,1]){box(4,.35,.13,wood,0,.62,z);for(let x=-1.8;x<=1.8;x+=.6)box(.13,.52,.13,edge,x,.82,z)}
+// Six clear territory plots, three for each player
+for(let side=0;side<2;side++)for(let lane=0;lane<3;lane++){const x=(lane-1)*5.15,z=side?3.15:-3.15;const platform=add(new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.3,.2,6),mat(side?0x92545b:0x507b48)));platform.position.set(x,.48,z);platform.rotation.y=Math.PI/6;const ring=add(new THREE.Mesh(new THREE.TorusGeometry(1.13,.045,8,32),gold));ring.rotation.x=Math.PI/2;ring.position.set(x,.6,z)}
+// Compact castle miniatures at opposite ends of the board
+function castle(z,team){const g=new THREE.Group(),w=team?pink:wall,r=team?mat(0x443e58):roof;box(2.5,1.25,1.55,w,0,.95,z,g);for(const x of [-1,1])for(const zz of [-.55,.55]){const t=add(new THREE.Mesh(new THREE.CylinderGeometry(.34,.4,1.9,8),w),g);t.position.set(x,1.05,z+zz);const cap=add(new THREE.Mesh(new THREE.ConeGeometry(.43,.7,7),r),g);cap.position.set(x,2.35,z+zz)}box(.5,.8,.07,mat(0x392820),0,.75,z+.81,g);const flag=add(new THREE.Mesh(new THREE.BoxGeometry(.65,.35,.05),team?mat(0xa94e65):mat(0x477e54)),g);flag.position.set(.4,2.9,z);g.position.z=0;scene.add(g)}
+castle(-4.65,0);castle(4.65,1);
+// Decorative small forest clusters stay inside the board perimeter
+const greens=[mat(0x245638),mat(0x326d40),mat(0x4b8746)];
+function tree(x,z,s){const g=new THREE.Group();const trunk=add(new THREE.Mesh(new THREE.CylinderGeometry(.09*s,.14*s,.65*s,7),wood),g);trunk.position.y=.4*s;for(let k=0;k<3;k++){const crown=add(new THREE.Mesh(new THREE.IcosahedronGeometry(.42*s,1),greens[(k+Math.floor(Math.random()*3))%3]),g);crown.position.set((Math.random()-.5)*.12*s,(.78+k*.27)*s,0)}g.position.set(x,.38,z);scene.add(g)}
+for(let side of [-1,1])for(let i=0;i<12;i++){let x=side*(7.3+Math.random()*.7),z=-4.8+Math.random()*9.6;if(Math.abs(z)<1.3)z=side*(1.5+Math.random()*3);tree(x,z,.65+Math.random()*.35)}
+for(let i=0;i<14;i++){let x=-7+Math.random()*14,z=(Math.random()>.5?1:-1)*(4.8+Math.random()*.45);tree(x,z,.5+Math.random()*.3)}
+// Gold corner studs make the play surface read as a physical tabletop
+for(let x of [-8.9,8.9])for(let z of [-5.9,5.9]){const stud=add(new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,.07,16),gold));stud.position.set(x,.08,z)}
 function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe(host);resize();
-const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),point=new THREE.Vector3();let down=null;
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});
-renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>9){down=null;return}const r=renderer.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(mouse,camera);ray.ray.intersectPlane(plane,point);let side=point.z>=0?'p':'e',lane=Math.max(0,Math.min(2,Math.round(point.x/2.15)+1));document.querySelector((side==='p'?'#mySlots':'#enemySlots')+ ' .slot:nth-child('+(lane+1)+')')?.click();down=null});
-function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;riverMat.opacity=.92;bridge.rotation.z=Math.sin(t*.45)*.002;renderer.render(scene,camera)}animate();
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>8){down=null;return}const r=renderer.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);const hits=ray.intersectObjects(scene.children,true);if(hits.length){const p=hits[0].point;if(Math.abs(p.z)>.8){const side=p.z>0?'p':'e';const lane=Math.max(0,Math.min(2,Math.round(p.x/5.15)+1));document.querySelector((side==='p'?'#mySlots':'#enemySlots')+' .slot:nth-child('+(lane+1)+')')?.click()}}down=null});
+function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
 </script></body></html>
